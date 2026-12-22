@@ -1,0 +1,7 @@
+1.1.0
+New
+- Landing roll: press the dodge key just before she hits the ground (in the last 0.3 seconds) and she rolls out of a hard landing. That takes 20 damage off the fall: she is unhurt up to about 15 m instead of 9 m. Pressing too early or hammering the key does not help. New settings LandingRoll and LandingWindow under [Dive].
+- Works with the stealth in Enhanced Combat AI (1.30.0 or newer):
+  - Enemies hear a roll on the ground as far as sprinting. The side step is silent.
+  - Enemies hear her roll out of a dolphin dive from about 10 m.
+  - Rolling out of a hard landing in time is quieter: heard from about 10 m if she is unhurt, instead of 20 m or more.
