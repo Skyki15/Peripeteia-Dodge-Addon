@@ -2,6 +2,8 @@
 
 BepInEx mod for the game Peripeteia. Side step, dive roll and a timed landing roll for Marie.
 
+**Download:** [Dodge on ModDB](https://www.moddb.com/games/peripeteia/addons/dodge-addon)
+
 See [README.txt](README.txt) for the full guide, settings and changelog.
 
 ## Credits
