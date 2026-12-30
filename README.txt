@@ -1,4 +1,4 @@
-Dodge 1.1.0 (Peripeteia)
+Dodge 1.1.1 (Peripeteia)
 ========================
 
 Press the dodge key (V) and she does a quick side step. Press it again
@@ -44,8 +44,10 @@ LANDING ROLL
 
 INVULNERABILITY
 - Enemy bullets and melee hits miss her during the side step, the dive
-  and the roll until she gets up. Explosions and fire still hurt, and so
-  do falls unless she rolls out of them in time.
+  and the roll until she gets up. That goes for every melee weapon,
+  bayonets and Iskander's sword too: a blow she has dodged is over.
+  Explosions, fire and traps still hurt, and so do falls unless she rolls
+  out of them in time.
 - You can shorten it or turn it off in the settings.
 
 LOOK AND SOUND
@@ -85,7 +87,7 @@ INSTALLATION
 4. Extract this mod's zip into the game folder too, so the mod ends up at
        Peripeteia\BepInEx\plugins\DodgeMod\DodgeMod.dll
 5. Start the game. The console (and BepInEx\LogOutput.log) now shows
-       Dodge 1.1.0 loaded - press V to dodge, again to roll, in the air
+       Dodge 1.1.1 loaded - press V to dodge, again to roll, in the air
        to dolphin-dive.
 
 Steam Deck / Linux (Proton): BepInEx only loads with this in the game's
@@ -181,8 +183,10 @@ Dodge sounds: MADNESS: Project Nexus.
 
 CHANGELOG
 ---------
-1.1.0  Landing roll: press the dodge key just before a hard landing and it
-       hurts less.
-       - Enemies hear her roll on the ground and out of a dolphin dive if
-         you use Enhanced Combat AI.
-1.8.7  First public release (older numbering).
+1.8.7 - First public release (older numbering).
+1.1.0 - Landing roll: press the dodge key just before a hard landing and it
+hurts less.
+- Enemies hear her roll on the ground and out of a dolphin dive if you use
+Enhanced Combat AI.
+1.1.1 - Fixed: enemies' bayonets and Iskander's sword still hit her in the
+middle of a dodge. Now every melee weapon misses her.

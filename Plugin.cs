@@ -20,7 +20,7 @@ public class Plugin : BasePlugin
 {
     public const string Guid = "community.peripeteia.dodge";
     public const string Name = "Dodge";
-    public const string Version = "1.1.0";
+    public const string Version = "1.1.1";
 
     internal static ManualLogSource L;
 
@@ -120,7 +120,8 @@ public class Plugin : BasePlugin
 /// <summary>
 /// Hooks. Which attack is hitting the player? The game damages her through HealthScript.TakeDMG from many places
 /// (bullets, explosions, fire, falls...); bullets come from Shoot.shotData and melee hits from meleeWeapon.OnCollisionEnter,
-/// so those two set a short-lived context that the damage hooks read. Only those are dodged.
+/// so those two set a short-lived context that the damage hooks read. The blades enemies fight with are neither: they hurt
+/// through damagearea.OnTriggerStay (Blades). Only those three are dodged.
 /// </summary>
 internal static class Patches
 {
@@ -148,6 +149,9 @@ internal static class Patches
             new HarmonyMethod(typeof(Patches), nameof(ShotPrefix)), new HarmonyMethod(typeof(Patches), nameof(ShotPostfix)));
         bool melee = TryPatch(AccessTools.Method(typeof(meleeWeapon), nameof(meleeWeapon.OnCollisionEnter)),
             new HarmonyMethod(typeof(Patches), nameof(MeleePrefix)), new HarmonyMethod(typeof(Patches), nameof(MeleePostfix)));
+        // First of all: a blow that misses her has nothing to do with the guard of Melee Overhaul.
+        bool blades = TryPatch(AccessTools.Method(typeof(damagearea), nameof(damagearea.OnTriggerStay)),
+            new HarmonyMethod(typeof(Patches), nameof(BladePrefix)) { priority = Priority.First });
 
         // A jump pressed during a roll, handed to the game's own jump when she can jump out of it.
         bool jump = TryPatch(AccessTools.Method(typeof(Keybind), nameof(Keybind.justNowDown)),
@@ -161,7 +165,7 @@ internal static class Patches
         int save = 0;
         if (TryPatch(AccessTools.Method(typeof(SaveHandler), nameof(SaveHandler.SaveProcedure)), suspend)) save++;
         if (TryPatch(AccessTools.Method(typeof(SaveHandler), nameof(SaveHandler.LoadProcedure)), suspend)) save++;
-        Plugin.L.LogInfo($"Hooks: movement={move} camera={cam} pose={late} damage={damage} limbs={limbs} bullets={bullets} melee={melee} " +
+        Plugin.L.LogInfo($"Hooks: movement={move} camera={cam} pose={late} damage={damage} limbs={limbs} bullets={bullets} melee={melee} blades={blades} " +
                          $"roll-jump={jump} landing={fall} save/load={save}");
     }
 
@@ -247,6 +251,17 @@ internal static class Patches
     private static void MeleePostfix()
     {
         if (_meleeDepth > 0) _meleeDepth--;
+    }
+
+    /// <summary>A trap, or the edge of a blade an enemy fights with, touches somebody (every physics step).</summary>
+    private static bool BladePrefix(damagearea __instance, Collider other)
+    {
+        try { return !Blades.Miss(__instance, other); }
+        catch (Exception e)
+        {
+            Util.Warn("blades", e);
+            return true;
+        }
     }
 
     /// <summary>True if the current bullet or melee hit misses her because she's dodging.</summary>

@@ -26,4 +26,4 @@ The game folder must have BepInEx installed and started once (for the `BepInEx\i
 
 ## License
 
-MIT (the code; not the sounds, see Credits)
+MIT (the code; for the rest see Credits)
